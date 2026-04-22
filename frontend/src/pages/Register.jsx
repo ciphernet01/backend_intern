@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { UserPlus } from 'lucide-react';
 
+import { API_URL } from '../config';
+
 const Register = ({ onLogin }) => {
   const [formData, setFormData] = useState({ username: '', password: '', role: 'user' });
   const [error, setError] = useState('');
@@ -14,7 +16,7 @@ const Register = ({ onLogin }) => {
     setError('');
     
     try {
-      const res = await axios.post('http://localhost:5000/api/v1/users/register', formData);
+      const res = await axios.post(`${API_URL}/users/register`, formData);
       onLogin(res.data.token, res.data.user);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to register');

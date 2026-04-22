@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { LogIn } from 'lucide-react';
 
+import { API_URL } from '../config';
+
 const Login = ({ onLogin }) => {
   const [formData, setFormData] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
@@ -14,7 +16,7 @@ const Login = ({ onLogin }) => {
     setError('');
     
     try {
-      const res = await axios.post('http://localhost:5000/api/v1/users/login', formData);
+      const res = await axios.post(`${API_URL}/users/login`, formData);
       onLogin(res.data.token, res.data.user);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to login');

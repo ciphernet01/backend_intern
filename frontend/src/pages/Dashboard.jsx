@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Plus, Trash2, CheckCircle, Circle, Archive } from 'lucide-react';
 
+import { API_URL } from '../config';
+
 const Dashboard = ({ user }) => {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState({ title: '', description: '' });
@@ -11,7 +13,7 @@ const Dashboard = ({ user }) => {
   const fetchTasks = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/v1/tasks', {
+      const res = await axios.get(`${API_URL}/tasks`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setTasks(res.data);
@@ -32,7 +34,7 @@ const Dashboard = ({ user }) => {
 
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/v1/tasks', newTask, {
+      await axios.post(`${API_URL}/tasks`, newTask, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setNewTask({ title: '', description: '' });
@@ -46,7 +48,7 @@ const Dashboard = ({ user }) => {
   const toggleComplete = async (task) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:5000/api/v1/tasks/${task.id}`, {
+      await axios.put(`${API_URL}/tasks/${task.id}`, {
         isCompleted: !task.isCompleted
       }, {
         headers: { Authorization: `Bearer ${token}` }
@@ -60,7 +62,7 @@ const Dashboard = ({ user }) => {
   const deleteTask = async (id) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:5000/api/v1/tasks/${id}`, {
+      await axios.delete(`${API_URL}/tasks/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchTasks();
