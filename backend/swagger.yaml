@@ -1,0 +1,114 @@
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "Backend Intern Assignment API"
+  description: "RESTful API with Authentication and Role-Based Access Control"
+basePath: "/api/v1"
+schemes:
+  - "http"
+securityDefinitions:
+  BearerAuth:
+    type: apiKey
+    name: Authorization
+    in: header
+paths:
+  /users/register:
+    post:
+      summary: "Register a new user"
+      parameters:
+        - in: "body"
+          name: "body"
+          required: true
+          schema:
+            type: "object"
+            properties:
+              username:
+                type: "string"
+              password:
+                type: "string"
+              role:
+                type: "string"
+                enum: [user, admin]
+      responses:
+        201:
+          description: "Successful response"
+  /users/login:
+    post:
+      summary: "Login an existing user"
+      parameters:
+        - in: "body"
+          name: "body"
+          required: true
+          schema:
+            type: "object"
+            properties:
+              username:
+                type: "string"
+              password:
+                type: "string"
+      responses:
+        200:
+          description: "Successful login"
+  /tasks:
+    get:
+      summary: "Get tasks (Admin gets all, users get their own)"
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: "Array of tasks"
+    post:
+      summary: "Create a new task"
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: "body"
+          name: "body"
+          required: true
+          schema:
+            type: "object"
+            properties:
+              title:
+                type: "string"
+              description:
+                type: "string"
+      responses:
+        201:
+          description: "Task created successfully"
+  /tasks/{id}:
+    put:
+      summary: "Update an existing task"
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          type: "integer"
+        - in: "body"
+          name: "body"
+          required: true
+          schema:
+            type: "object"
+            properties:
+              title:
+                type: "string"
+              description:
+                type: "string"
+              isCompleted:
+                type: "boolean"
+      responses:
+        200:
+          description: "Task updated successfully"
+    delete:
+      summary: "Delete a task"
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          type: "integer"
+      responses:
+        200:
+          description: "Task deleted successfully"
