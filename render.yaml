@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: taskflow-fullstack
+    env: node
+    rootDir: .
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql://neondb_owner:npg_Lvn8hjmNA9Sr@ep-bitter-rice-ao0051i7-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
